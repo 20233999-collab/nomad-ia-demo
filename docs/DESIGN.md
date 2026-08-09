@@ -86,7 +86,7 @@ The CSS stylesheet is structured in 6 modular layers:
   --shadow-hard-lg: 8px 8px 0px var(--mondrian-black);
 
   /* Typography */
-  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;AprenderIA
   --font-family-mono: "Courier New", Courier, monospace;
 
   /* Spacing Scale */
