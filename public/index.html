@@ -376,6 +376,36 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* Marquee */
+    .hero-marquee {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      margin-right: calc(-50vw + 50%);
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 36px;
+      padding: 14px 0;
+      background: var(--mondrian-yellow-light);
+      border-top: 1px solid rgba(245, 158, 11, 0.3);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+    }
+    .marquee-content {
+      display: inline-flex;
+      animation: marquee 60s linear infinite;
+    }
+    .marquee-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #92400E;
+      padding-right: 50px;
+      font-family: var(--font-display);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Bento Stats Grid */
     .bento-grid {
       display: grid;
@@ -749,15 +779,15 @@
 
     /* Launchpad Section */
     .launchpad-box {
-      background: linear-gradient(135deg, #091322 0%, #0F172A 50%, #1E293B 100%);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--text-main);
       border-radius: 36px;
       padding: 60px 44px;
       margin-bottom: 80px;
-      box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.5);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.1), 0 0 35px rgba(245, 158, 11, 0.5);
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 3px solid #F59E0B;
     }
     .launch-head {
       text-align: center;
@@ -766,13 +796,13 @@
     }
     .launch-head h2 {
       font-family: var(--font-display);
-      color: #FFFFFF;
+      color: var(--text-main);
       font-size: 2.3rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
     .launch-head p {
-      color: #94A3B8;
+      color: var(--text-muted);
       font-size: 1.05rem;
     }
     .launch-grid-4 {
@@ -781,21 +811,20 @@
       gap: 22px;
     }
     .launch-item {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
       border-radius: var(--radius-xl);
       padding: 28px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(12px);
     }
     .launch-item:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: #FFFFFF;
       border-color: var(--mondrian-yellow);
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
     }
     .launch-tag {
       display: inline-block;
@@ -806,21 +835,21 @@
       text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .tag-stu { background: rgba(245, 158, 11, 0.25); color: #FDE68A; }
-    .tag-ai { background: rgba(225, 29, 72, 0.25); color: #FDA4AF; }
-    .tag-tea { background: rgba(2, 132, 199, 0.25); color: #BAE6FD; }
-    .tag-vid { background: rgba(168, 85, 247, 0.25); color: #E9D5FF; }
+    .tag-stu { background: rgba(245, 158, 11, 0.15); color: #B45309; }
+    .tag-ai { background: rgba(225, 29, 72, 0.15); color: #BE123C; }
+    .tag-tea { background: rgba(2, 132, 199, 0.15); color: #0369A1; }
+    .tag-vid { background: rgba(168, 85, 247, 0.15); color: #7E22CE; }
 
     .launch-item h3 {
       font-family: var(--font-display);
       font-size: 1.35rem;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--text-main);
       margin-bottom: 10px;
     }
     .launch-item p {
       font-size: 0.9rem;
-      color: #CBD5E1;
+      color: var(--text-muted);
       line-height: 1.55;
       margin-bottom: 24px;
     }
@@ -1091,13 +1120,8 @@
         donde el internet <span class="text-red">aún no llega.</span>
       </h1>
 
-      <div class="hero-quote-box">
-        "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."
-        <span class="hero-quote-author">— John Dewey, Filósofo y Pedagogo</span>
-      </div>
-
       <p class="hero-p">
-        Diseñamos un ecosistema <strong>Edge Computing</strong> que lleva simuladores STEAM, tutoría con IA local y detección cognitiva en tiempo real a las escuelas más aisladas del Perú, <strong>sin consumir 1 solo kilobyte de internet</strong>.
+        Diseñamos un ecosistema que lleva simuladores STEAM, tutoría con IA y detección cognitiva a las escuelas más aisladas del Perú, <strong>sin consumir 1 solo kilobyte de internet</strong>.
       </p>
 
       <div class="hero-cta-row">
@@ -1108,6 +1132,19 @@
         <button class="btn-cta-secondary" onclick="openTrailerModal()">
           <span>🎬 Ver Video Tráiler Oficial</span>
         </button>
+      </div>
+
+      <div class="hero-marquee">
+        <div class="marquee-content">
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+          <span class="marquee-text">✦ "Si enseñamos a los estudiantes de hoy como enseñábamos ayer, les estamos robando el mañana."</span>
+        </div>
       </div>
 
       <div class="hero-meta-capsule">
