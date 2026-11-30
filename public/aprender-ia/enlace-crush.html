@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Enlace Crush | Laboratorio Molecular STEAM (Mundo 0)</title>
+  <link rel="stylesheet" href="/styles/mondrian-new.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Luckiest+Guy&family=Bungee&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ENLACE CRUSH - HIGH CONTRAST MOLECULAR LAB UI
+       ========================================================================== */
+    body {
+      background: #0B0F19;
+      color: #F8FAFC;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    .mobile-frame {
+      background: #0B0F19 !important;
+      border: 6px solid #1E293B !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(30, 90, 186, 0.25) !important;
+    }
+
+    .lab-viewport-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: 100vh;
+      padding: 10px 14px 14px 14px;
+      box-sizing: border-box;
+      justify-content: space-between;
+    }
+
+    /* Top Navigation & Status Bar */
+    .lab-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .btn-exit-lab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF;
+      padding: 5px 12px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.2s ease;
+    }
+    .btn-exit-lab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .world-badge {
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 100px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4);
+      letter-spacing: 0.03em;
+      transition: all 0.3s ease;
+    }
+
+    /* World Selector Tabs (Mundo 0 vs Mundo 1) */
+    .world-selector-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-world-tab {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 0.65rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-world-tab:hover {
+      color: #F8FAFC;
+    }
+
+    .btn-world-tab.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Flasks Collection Top HUD (Mundo 0 & Mundo 1 Objectives) */
+    .flasks-hub-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    .flasks-grid-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .flask-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .flask-item.completed {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .flask-icon {
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .flask-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .flask-fill-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 100px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .flask-fill-progress {
+      height: 100%;
+      width: 0%;
+      border-radius: 100px;
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Chancay Live Guidance Speech Box */
+    .chancay-dialogue-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .chancay-dialogue-avatar {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+      animation: floatMascot 2.5s ease-in-out infinite;
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .chancay-speech-text {
+      font-size: 0.72rem;
+      color: #E2E8F0;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .chancay-speech-text strong {
+      color: #FBBF24;
+      font-weight: 800;
+    }
+
+    /* Canvas Arena Container */
+    .canvas-board-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      margin: 4px 0;
+    }
+
+    #chem-crush-canvas {
+      background: #111827;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.5);
+      touch-action: none;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Bottom HUD (Intis & Moves) */
+    .lab-bottom-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 14px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 4px;
+    }
+
+    .stat-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Floating Toast / Combo Notification */
+    .combo-toast-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid #F59E0B;
+      color: #FFF;
+      padding: 14px 22px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(245, 158, 11, 0.4);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .combo-toast-banner.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Modal de Victoria / Desbloqueo de Mundo 1 */
+    .victory-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 16px;
+    }
+
+    .victory-modal-card {
+      background: #0F172A;
+      border: 2px solid #10B981;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.35);
+      animation: victoryPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes victoryPop {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-frame-wrapper">
+    <div class="mobile-frame" id="app-container">
+
+      <!-- Viewport Principal del Laboratorio -->
+      <main class="lab-viewport-container">
+
+        <!-- Barra Superior de Navegación -->
+        <header class="lab-top-nav">
+          <a href="/aprender-ia/juegos.html" class="btn-exit-lab">
+            ← Salir al Menú
+          </a>
+          <span class="world-badge" id="world-badge">
+            🧪 MUNDO 0: LA CANTERA
+          </span>
+          <div style="font-size: 0.7rem; color: #10B981; font-weight: 800; display: flex; align-items: center; gap: 4px;">
+            <span style="width: 8px; height: 8px; background: #10B981; border-radius: 50%; display: inline-block;"></span>
+            Telemetría Activa
+          </div>
+        </header>
+
+        <!-- Selector de Mundos STEAM -->
+        <nav class="world-selector-tabs">
+          <button class="btn-world-tab active" id="tab-world-0" onclick="switchWorld(0)">
+            🧪 Mundo 0: Familias
+          </button>
+          <button class="btn-world-tab" id="tab-world-1" onclick="switchWorld(1)">
+            💧 Mundo 1: Enlaces H₂O
+          </button>
+        </nav>
+
+        <!-- Panel de Frascos / Reactores (Objetivos Dinámicos por Mundo) -->
+        <section class="flasks-hub-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+            <span id="mission-title-text" style="font-size: 0.68rem; font-weight: 800; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px;">
+              MISIÓN: CLASIFICA LAS 4 FAMILIAS
+            </span>
+            <span id="overall-progress-text" style="font-size: 0.68rem; font-weight: 800; color: #FBBF24;">
+              0 / 4 Frascos
+            </span>
+          </div>
+
+          <!-- MUNDO 0: 4 Familias Químicas -->
+          <div class="flasks-grid-row" id="hud-flasks-world0">
+            <!-- Frasco 1: Metales Alcalinos -->
+            <div class="flask-item" id="flask-alcalinos">
+              <span class="flask-icon">🟣</span>
+              <span class="flask-label" style="color: #C084FC;">Alcalinos</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-alcalinos" style="background: #A855F7;"></div>
+              </div>
+            </div>
+
+            <!-- Frasco 2: Halógenos -->
+            <div class="flask-item" id="flask-halogenos">
+              <span class="flask-icon">🟢</span>
+              <span class="flask-label" style="color: #4ADE80;">Halógenos</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-halogenos" style="background: #22C55E;"></div>
+              </div>
+            </div>
+
+            <!-- Frasco 3: Gases Nobles -->
+            <div class="flask-item" id="flask-gases">
+              <span class="flask-icon">✨</span>
+              <span class="flask-label" style="color: #FCD34D;">Gases Nobles</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-gases" style="background: #F59E0B;"></div>
+              </div>
+            </div>
+
+            <!-- Frasco 4: No Metales -->
+            <div class="flask-item" id="flask-nometales">
+              <span class="flask-icon">🔵</span>
+              <span class="flask-label" style="color: #60A5FA;">No Metales</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-nometales" style="background: #0284C7;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MUNDO 1: Reactores de Síntesis Covalente (H2O, O2, CO2, Alótropos) -->
+          <div class="flasks-grid-row" id="hud-reactors-world1" style="display: none;">
+            <!-- Reactor 1: Agua (H2O) -->
+            <div class="flask-item" id="flask-h2o">
+              <span class="flask-icon">💧</span>
+              <span class="flask-label" style="color: #38BDF8;">Agua H₂O</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-h2o" style="background: #0284C7;"></div>
+              </div>
+            </div>
+
+            <!-- Reactor 2: Gas Oxígeno (O2) -->
+            <div class="flask-item" id="flask-o2">
+              <span class="flask-icon">🫁</span>
+              <span class="flask-label" style="color: #F87171;">Oxígeno O₂</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-o2" style="background: #EF4444;"></div>
+              </div>
+            </div>
+
+            <!-- Reactor 3: Dióxido de Carbono (CO2) -->
+            <div class="flask-item" id="flask-co2">
+              <span class="flask-icon">☁️</span>
+              <span class="flask-label" style="color: #CBD5E1;">Dióxido CO₂</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-co2" style="background: #64748B;"></div>
+              </div>
+            </div>
+
+            <!-- Reactor 4: Enlaces Alótropos (H2 / C) -->
+            <div class="flask-item" id="flask-alotropos">
+              <span class="flask-icon">⚡</span>
+              <span class="flask-label" style="color: #FDE047;">Alótropos</span>
+              <div class="flask-fill-bar">
+                <div class="flask-fill-progress" id="progress-alotropos" style="background: #EAB308;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Globo de Diálogo de Chancay -->
+        <div class="chancay-dialogue-panel">
+          <img src="/images/chancay/chancay-quimico.png" alt="Chancay Químico" class="chancay-dialogue-avatar" id="chancay-avatar">
+          <div class="chancay-speech-text" id="chancay-speech">
+            ¡Hola Mateo! 🐾 Desliza átomos para alinear <strong>3 de la misma familia</strong> y llenar los 4 frascos del laboratorio.
+          </div>
+        </div>
+
+        <!-- Arena del Tablero Canvas 2D -->
+        <div class="canvas-board-wrapper" id="canvas-container">
+          <canvas id="chem-crush-canvas" width="340" height="340"></canvas>
+          
+          <!-- Notificación Flotante de Combo Familiar -->
+          <div class="combo-toast-banner" id="combo-toast">
+            <div style="font-size: 1.6rem; margin-bottom: 2px;" id="combo-icon">🎉</div>
+            <div style="font-size: 1.05rem; font-weight: 900; color: #F59E0B;" id="combo-title">¡COMBO ALCALINO!</div>
+            <div style="font-size: 0.72rem; color: #CBD5E1; margin-top: 2px;" id="combo-desc">Litio + Sodio + Potasio sintetizados</div>
+          </div>
+        </div>
+
+        <!-- Barra Inferior de Métricas (Intis y Movimientos) -->
+        <footer class="lab-bottom-stats">
+          <div class="stat-badge" style="color: #FBBF24;">
+            <span>🪙</span> <span id="lab-intis-count">150</span> Intis
+          </div>
+          <div class="stat-badge" style="color: #94A3B8;">
+            <span>🔄 Movs:</span> <span id="lab-moves-count" style="color: #FFF;">0</span>
+          </div>
+          <button onclick="resetBoard()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #FFF; padding: 4px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
+            🔄 Rebarajar
+          </button>
+        </footer>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Modal de Victoria & Desbloqueo de Mundo 1 / 2 -->
+  <div class="victory-modal-overlay" id="victory-modal">
+    <div class="victory-modal-card">
+      <div style="font-size: 3rem; margin-bottom: 8px;" id="victory-modal-icon">🏆🧪✨</div>
+      <h2 style="font-family: 'Fredoka', sans-serif; font-size: 1.4rem; color: #34D399; margin-bottom: 6px;" id="victory-modal-title">
+        ¡MUNDO 0 COMPLETADO!
+      </h2>
+      <p style="font-size: 0.8rem; color: #CBD5E1; line-height: 1.4; margin-bottom: 16px;" id="victory-modal-desc">
+        ¡Excelente trabajo, Mateo! Has clasificado con éxito a las grandes familias químicas de la Tierra.
+      </p>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px; margin-bottom: 18px; text-align: left;">
+        <div style="font-size: 0.7rem; font-weight: 800; color: #FBBF24; text-transform: uppercase; margin-bottom: 4px;" id="victory-info-label">
+          🔬 Desbloqueo del Reactor de Enlaces:
+        </div>
+        <div style="font-size: 0.75rem; color: #E2E8F0; line-height: 1.3;" id="victory-info-text">
+          En el <strong>Mundo 1</strong>, los átomos desplegarán conectores de valencia magnéticos para sintetizar moléculas de <strong>Agua (H₂O)</strong> y <strong>Oxígeno (O₂)</strong>.
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <a href="/aprender-ia/juegos.html" class="mondrian-btn mondrian-btn-full" style="background: #334155; color: #FFF; font-size: 0.85rem; padding: 12px; text-decoration: none; border-radius: 12px;">
+          Volver al Menú
+        </a>
+        <button id="btn-victory-action" onclick="handleVictoryAction()" class="mondrian-btn mondrian-btn-full" style="font-size: 0.85rem; padding: 12px; border-radius: 12px; background: linear-gradient(135deg, #0284C7, #0369A1); color: #FFF; font-weight: 800; border: none; cursor: pointer;">
+          🚀 ¡Avanzar a Mundo 1! ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de Alternancia de Modos (Tablet / Celular) -->
+  <button class="view-toggle-btn" id="toggle-view-btn" onclick="toggleScreenMode()">
+    <span>📱 Modo: Teléfono</span>
+  </button>
+
+  <script src="/js/responsive-mode.js"></script>
+
+  <!-- =========================================================================
+       ENLACE CRUSH (MUNDO 0) - CANVAS 2D PURE GAME ENGINE & TELEMETRY
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. DEFINICIÓN DE FAMILIAS QUÍMICAS DE MUNDO 0
+       ------------------------------------------------------------------------- */
+    const CHEMICAL_FAMILIES = {
+      ALCALINOS: {
+        id: 'ALCALINOS',
+        name: 'Metales Alcalinos',
+        color: '#A855F7',
+        colorDark: '#7E22CE',
+        icon: '🟣',
+        elements: [
+          { symbol: 'Li', name: 'Litio', charge: '+1' },
+          { symbol: 'Na', name: 'Sodio', charge: '+1' },
+          { symbol: 'K',  name: 'Potasio', charge: '+1' }
+        ],
+        fact: "¡Metales Alcalinos! Son tan blandos que se cortan con cuchillo y reaccionan con agua."
+      },
+      HALOGENOS: {
+        id: 'HALOGENOS',
+        name: 'Halógenos',
+        color: '#22C55E',
+        colorDark: '#15803D',
+        icon: '🟢',
+        elements: [
+          { symbol: 'F',  name: 'Flúor', charge: '-1' },
+          { symbol: 'Cl', name: 'Cloro', charge: '-1' },
+          { symbol: 'Br', name: 'Bromo', charge: '-1' }
+        ],
+        fact: "¡Halógenos! Forman las sales de nuestros mares y de las salinas de Maras."
+      },
+      GASES: {
+        id: 'GASES',
+        name: 'Gases Nobles',
+        color: '#F59E0B',
+        colorDark: '#B45309',
+        icon: '✨',
+        elements: [
+          { symbol: 'He', name: 'Helio', charge: '0' },
+          { symbol: 'Ne', name: 'Neón',  charge: '0' },
+          { symbol: 'Ar', name: 'Argón', charge: '0' }
+        ],
+        fact: "¡Gases Nobles! Tienen su capa llena, por eso son químicamente estables e inertes."
+      },
+      NOMETALES: {
+        id: 'NOMETALES',
+        name: 'No Metales',
+        color: '#0284C7',
+        colorDark: '#0369A1',
+        icon: '🔵',
+        elements: [
+          { symbol: 'H', name: 'Hidrógeno', charge: '1' },
+          { symbol: 'C', name: 'Carbono', charge: '4' },
+          { symbol: 'O', name: 'Oxígeno', charge: '2' }
+        ],
+        fact: "¡No Metales Biogénicos! Son los bloques fundamentales de la vida y el aire."
+      }
+    };
+
+    // Pool lineal de elementos para generación en la cuadrícula
+    const ALL_ELEMENTS_POOL = [];
+    Object.keys(CHEMICAL_FAMILIES).forEach(fKey => {
+      const fam = CHEMICAL_FAMILIES[fKey];
+      fam.elements.forEach(el => {
+        ALL_ELEMENTS_POOL.push({
+          symbol: el.symbol,
+          name: el.name,
+          family: fam.id,
+          color: fam.color,
+          colorDark: fam.colorDark,
+          charge: el.charge
+        });
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       1.1 ELEMENTOS, VALENCIAS Y REACCIONES DE MUNDO 1 (ENLACES COVALENTES)
+       ------------------------------------------------------------------------- */
+    const MUNDO_1_ELEMENTS = [
+      { symbol: 'H',  name: 'Hidrógeno', valence: 1, color: '#38BDF8', colorDark: '#0284C7', charge: '+1' },
+      { symbol: 'O',  name: 'Oxígeno',   valence: 2, color: '#EF4444', colorDark: '#B91C1C', charge: '-2' },
+      { symbol: 'C',  name: 'Carbono',   valence: 4, color: '#64748B', colorDark: '#334155', charge: '±4' },
+      { symbol: 'N',  name: 'Nitrógeno', valence: 3, color: '#818CF8', colorDark: '#4F46E5', charge: '-3' },
+      { symbol: 'Ne', name: 'Neón',      valence: 0, color: '#F59E0B', colorDark: '#B45309', charge: '0' }
+    ];
+
+    function getRandomMundo1Element() {
+      // Distribución balanceada para juego fluido sin cascadas infinitas
+      const weights = [
+        { el: MUNDO_1_ELEMENTS[0], w: 30 }, // H (Hidrógeno)
+        { el: MUNDO_1_ELEMENTS[1], w: 30 }, // O (Oxígeno)
+        { el: MUNDO_1_ELEMENTS[2], w: 18 }, // C (Carbono)
+        { el: MUNDO_1_ELEMENTS[3], w: 12 }, // N (Nitrógeno)
+        { el: MUNDO_1_ELEMENTS[4], w: 10 }  // Ne (Neón inerte)
+      ];
+      const totalW = weights.reduce((acc, curr) => acc + curr.w, 0);
+      let rand = Math.random() * totalW;
+      for (const item of weights) {
+        if (rand < item.w) return item.el;
+        rand -= item.w;
+      }
+      return MUNDO_1_ELEMENTS[0];
+    }
+
+    /* -------------------------------------------------------------------------
+       2. WEB AUDIO API SYNTHESIZER (Cero dependencias externas)
+       ------------------------------------------------------------------------- */
+    class SoundSynth {
+      constructor() {
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+      }
+      playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.15) {
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+      playMatch(isCombo = false) {
+        if (isCombo) {
+          // Acorde triunfal
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 'sine', 0.25, 0.2), i * 60);
+          });
+        } else {
+          // Arpegio simple
+          [440, 554.37, 659.25].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 'sine', 0.15, 0.15), i * 50);
+          });
+        }
+      }
+      playWaterBond() {
+        // Arpegio acuático cristalino ascendente (C5 -> E5 -> G5 -> C6)
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'sine', 0.22, 0.18), i * 50);
+        });
+      }
+      playDoubleBond() {
+        // Chasquido armónico resonante para enlace doble O=O o O=C=O
+        this.playTone(330, 'square', 0.08, 0.07);
+        setTimeout(() => this.playTone(660, 'sine', 0.22, 0.18), 35);
+        setTimeout(() => this.playTone(880, 'sine', 0.28, 0.14), 90);
+      }
+      playRepulsion() {
+        // Zumbido de repulsión electrostática (110Hz onda triangular)
+        this.playTone(110, 'triangle', 0.14, 0.14);
+        setTimeout(() => this.playTone(90, 'triangle', 0.14, 0.1), 45);
+      }
+      playWobble() {
+        // Tono suave de rebote elástico (Failing forward)
+        this.playTone(180, 'triangle', 0.12, 0.1);
+        setTimeout(() => this.playTone(130, 'triangle', 0.12, 0.1), 60);
+      }
+      playVictory() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'sine', 0.4, 0.25), i * 100);
+        });
+      }
+    }
+    const sound = new SoundSynth();
+
+    /* -------------------------------------------------------------------------
+       3. ESTADO DEL JUEGO Y TELEMETRÍA (Mundo 0 y Mundo 1)
+       ------------------------------------------------------------------------- */
+    const GRID_SIZE = 6;
+    let currentWorld = 0; // 0 = La Cantera (Familias), 1 = El Manantial (Covalentes)
+    let grid = [];
+    let canvas, ctx;
+    let tileSize = 52;
+    let selectedTile = null;
+    let isSwapping = false;
+    let isAnimating = false;
+    let movesCount = 0;
+    let intisCount = 150;
+    let gameStartTime = performance.now();
+    let firstInteractionTime = 0;
+    let errorsCount = 0;
+    let rageClicksCount = 0;
+    let clickTimestamps = [];
+
+    // Telemetría cognitiva específica de Mundo 1
+    let covalentOverloadCount = 0;
+    let latencyToFirstValidBond = 0;
+    let moleculesSynthesizedCount = {
+      H2O: 0,
+      O2: 0,
+      CO2: 0,
+      alotropos: 0
+    };
+
+    // Progreso Mundo 0: 4 frascos familiares (Se requieren 2 matches / 6 átomos por cada familia)
+    const TARGET_MATCHES_PER_FAMILY = 6;
+    const familyProgress = {
+      ALCALINOS: 0,
+      HALOGENOS: 0,
+      GASES: 0,
+      NOMETALES: 0
+    };
+
+    // Progreso Mundo 1: 4 Reactores Moleculares
+    const MUNDO_1_TARGETS = {
+      h2o: 3,        // 3 moléculas de agua (H-O-H)
+      o2: 2,         // 2 moléculas de oxígeno (O-O-O)
+      co2: 1,        // 1 molécula de dióxido de carbono (O-C-O)
+      alotropos: 2   // 2 alótropos puros (H-H-H o C-C-C o N-N-N)
+    };
+    const reactorProgress = {
+      h2o: 0,
+      o2: 0,
+      co2: 0,
+      alotropos: 0
+    };
+
+    // Partículas visuales recicladas (Object Pooling)
+    const particles = [];
+
+    /* -------------------------------------------------------------------------
+       4. INICIALIZACIÓN DEL CANVAS Y LA CUADRÍCULA
+       ------------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      canvas = document.getElementById('chem-crush-canvas');
+      ctx = canvas.getContext('2d');
+
+      setupResponsiveCanvas();
+      window.addEventListener('resize', setupResponsiveCanvas);
+
+      initRageClickTracker();
+      initBoard();
+      setupInputHandlers();
+
+      window.chemLab = {
+        get grid() { return grid; },
+        get currentWorld() { return currentWorld; },
+        get familyProgress() { return familyProgress; },
+        get reactorProgress() { return reactorProgress; },
+        get movesCount() { return movesCount; },
+        get intisCount() { return intisCount; },
+        executeSwap,
+        checkBoardMatches,
+        switchWorld,
+        advanceToMundo1,
+        checkVictoryCondition,
+        resetBoard
+      };
+
+      requestAnimationFrame(renderLoop);
+    });
+
+    function setupResponsiveCanvas() {
+      const container = document.getElementById('canvas-container');
+      const maxDim = Math.min(container.clientWidth - 16, container.clientHeight - 16, 360);
+      canvas.width = maxDim;
+      canvas.height = maxDim;
+      tileSize = maxDim / GRID_SIZE;
+    }
+
+    function initRageClickTracker() {
+      canvas.addEventListener('pointerdown', () => {
+        const now = Date.now();
+        clickTimestamps.push(now);
+        clickTimestamps = clickTimestamps.filter(t => now - t <= 500);
+        if (clickTimestamps.length >= 4) {
+          rageClicksCount++;
+          clickTimestamps = [];
+          triggerChancayCalm();
+        }
+      });
+    }
+
+    function triggerChancayCalm() {
+      const chancaySpeech = document.getElementById('chancay-speech');
+      const chancayAvatar = document.getElementById('chancay-avatar');
+      chancaySpeech.innerHTML = "¡Respira hondo, Mateo! 🐾 Busca con calma 3 gemas del mismo color o familia.";
+      chancayAvatar.src = "/images/chancay/chancay-thinking.png";
+      setTimeout(() => {
+        chancayAvatar.src = "/images/chancay/chancay-quimico.png";
+      }, 3500);
+    }
+
+    function getRandomElement() {
+      return ALL_ELEMENTS_POOL[Math.floor(Math.random() * ALL_ELEMENTS_POOL.length)];
+    }
+
+    function initBoard() {
+      grid = [];
+      for (let r = 0; r < GRID_SIZE; r++) {
+        grid[r] = [];
+        for (let c = 0; c < GRID_SIZE; c++) {
+          let el;
+          let attempts = 0;
+          do {
+            el = (currentWorld === 0) ? getRandomElement() : getRandomMundo1Element();
+            attempts++;
+            if (attempts > 60) break;
+          } while (
+            (currentWorld === 0 && (
+              (c >= 2 && grid[r][c-1].element.family === el.family && grid[r][c-2].element.family === el.family) ||
+              (r >= 2 && grid[r-1][c].element.family === el.family && grid[r-2][c].element.family === el.family)
+            )) ||
+            (currentWorld === 1 && (
+              (c >= 2 && checkCovalentReaction({ element: el }, grid[r][c-1], grid[r][c-2])) ||
+              (r >= 2 && checkCovalentReaction({ element: el }, grid[r-1][c], grid[r-2][c]))
+            ))
+          );
+
+          grid[r][c] = {
+            r, c,
+            element: el,
+            x: c * tileSize,
+            y: r * tileSize,
+            targetX: c * tileSize,
+            targetY: r * tileSize,
+            scale: 1.0,
+            alpha: 1.0,
+            isMatched: false
+          };
+        }
+      }
+    }
+
+    function resetBoard() {
+      sound.playWobble();
+      initBoard();
+    }
+
+    /* -------------------------------------------------------------------------
+       5. SISTEMA DE INPUT TÁCTIL Y MOUSE (Drag & Click)
+       ------------------------------------------------------------------------- */
+    let pointerStartPos = null;
+
+    function setupInputHandlers() {
+      canvas.addEventListener('pointerdown', (e) => {
+        if (isAnimating) return;
+        sound.init();
+        if (firstInteractionTime === 0) firstInteractionTime = performance.now();
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const c = Math.floor(px / tileSize);
+        const r = Math.floor(py / tileSize);
+
+        if (r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE) {
+          pointerStartPos = { r, c, px, py };
+          selectedTile = { r, c };
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!pointerStartPos || isAnimating) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const dx = px - pointerStartPos.px;
+        const dy = py - pointerStartPos.py;
+
+        let targetR = pointerStartPos.r;
+        let targetC = pointerStartPos.c;
+
+        if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {
+          if (Math.abs(dx) > Math.abs(dy)) {
+            targetC += (dx > 0) ? 1 : -1;
+          } else {
+            targetR += (dy > 0) ? 1 : -1;
+          }
+          if (targetR >= 0 && targetR < GRID_SIZE && targetC >= 0 && targetC < GRID_SIZE) {
+            executeSwap(pointerStartPos.r, pointerStartPos.c, targetR, targetC);
+          }
+        }
+        pointerStartPos = null;
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       6. VALIDADOR ESTEQUIOMÉTRICO Y REGLAS DE MATCHES POR MUNDO
+       ------------------------------------------------------------------------- */
+    // MUNDO 0: Emparejamiento por Familias Químicas
+    function areTilesMatching(t1, t2, t3) {
+      if (!t1 || !t2 || !t3) return false;
+      return (t1.element.family === t2.element.family && t2.element.family === t3.element.family) ||
+             (t1.element.symbol === t2.element.symbol && t2.element.symbol === t3.element.symbol);
+    }
+
+    function isComboFamiliaCompleta(t1, t2, t3) {
+      if (!t1 || !t2 || !t3) return false;
+      const fam = t1.element.family;
+      if (t2.element.family !== fam || t3.element.family !== fam) return false;
+      const symbols = new Set([t1.element.symbol, t2.element.symbol, t3.element.symbol]);
+      return symbols.size === 3;
+    }
+
+    // MUNDO 1: Validador de Síntesis Molecular Covalente (H2O, O2, CO2, Alótropos)
+    function checkCovalentReaction(t1, t2, t3) {
+      if (!t1 || !t2 || !t3 || !t1.element || !t2.element || !t3.element) return null;
+      const s1 = t1.element.symbol;
+      const s2 = t2.element.symbol;
+      const s3 = t3.element.symbol;
+
+      // 1. Agua: H - O - H (El Oxígeno central completa su octeto compartiendo con dos Hidrógenos)
+      if (s1 === 'H' && s2 === 'O' && s3 === 'H') {
+        return {
+          formula: 'H2O',
+          name: 'Agua',
+          title: '¡MOLÉCULA DE AGUA (H₂O)!',
+          desc: 'Oxígeno central completó su octeto con 2 Hidrógenos (H-O-H)',
+          icon: '💧',
+          color: '#38BDF8',
+          flaskId: 'h2o',
+          energy: 40,
+          fact: '¡Agua pura sintetizada! El Oxígeno central comparte 1 electrón con cada Hidrógeno (H-O-H).'
+        };
+      }
+
+      // 2. Dióxido de Carbono: O - C - O (El Carbono tetravalente central forma 2 enlaces dobles)
+      if (s1 === 'O' && s2 === 'C' && s3 === 'O') {
+        return {
+          formula: 'CO2',
+          name: 'Dióxido de Carbono',
+          title: '¡DIÓXIDO DE CARBONO (CO₂)!',
+          desc: 'Carbono central con 2 enlaces dobles (O = C = O)',
+          icon: '☁️',
+          color: '#94A3B8',
+          flaskId: 'co2',
+          energy: 60,
+          fact: '¡Dióxido de Carbono (CO₂)! El Carbono tetravalente forma dos enlaces dobles covalentes (O=C=O).'
+        };
+      }
+
+      // 3. Gas Oxígeno / Ozono: O - O - O (Enlace molecular covalente)
+      if (s1 === 'O' && s2 === 'O' && s3 === 'O') {
+        return {
+          formula: 'O2',
+          name: 'Gas Oxígeno',
+          title: '¡GAS OXÍGENO (O₂ / O₃)!',
+          desc: 'Átomos de Oxígeno unidos con enlaces covalentes dobles',
+          icon: '🫁',
+          color: '#EF4444',
+          flaskId: 'o2',
+          energy: 45,
+          fact: '¡Oxígeno molecular (O₂)! Dos átomos comparten 4 electrones formando un enlace doble vital para respirar.'
+        };
+      }
+
+      // 4. Alótropos elementales puros
+      if (s1 === 'C' && s2 === 'C' && s3 === 'C') {
+        return {
+          formula: 'C_red',
+          name: 'Red de Carbono',
+          title: '¡RED DE CARBONO (GRAFITO)!',
+          desc: 'Átomos de Carbono unidos en red covalente pura',
+          icon: '💎',
+          color: '#64748B',
+          flaskId: 'alotropos',
+          energy: 30,
+          fact: '¡Carbono en red! La base de la vida orgánica, del grafeno y del grafito de tus lápices.'
+        };
+      }
+
+      if (s1 === 'N' && s2 === 'N' && s3 === 'N') {
+        return {
+          formula: 'N2',
+          name: 'Gas Nitrógeno',
+          title: '¡GAS NITRÓGENO (N₂)!',
+          desc: 'Enlace triple fuerte (N ≡ N) del aire andino',
+          icon: '💨',
+          color: '#818CF8',
+          flaskId: 'alotropos',
+          energy: 35,
+          fact: '¡Nitrógeno (N₂)! Constituye el 78% de nuestra atmósfera con su fuertísimo enlace triple.'
+        };
+      }
+
+      if (s1 === 'Ne' && s2 === 'Ne' && s3 === 'Ne') {
+        return {
+          formula: 'Ne_plasma',
+          name: 'Plasma de Neón',
+          title: '¡DESCARGA DE NEÓN! ⚡',
+          desc: 'Tríada de gas noble catalizador de alta energía',
+          icon: '✨',
+          color: '#F59E0B',
+          flaskId: 'alotropos',
+          energy: 30,
+          fact: '¡Neón catalizador! Los gases nobles tienen su octeto completo y aceleran las reacciones del reactor.'
+        };
+      }
+
+      return null;
+    }
+
+    function checkBoardMatches() {
+      if (currentWorld === 0) {
+        return checkWorld0Matches();
+      } else {
+        return checkWorld1Matches();
+      }
+    }
+
+    function checkWorld0Matches() {
+      const matched = new Set();
+      const comboFamilies = [];
+
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE - 2; c++) {
+          const t1 = grid[r][c], t2 = grid[r][c+1], t3 = grid[r][c+2];
+          if (areTilesMatching(t1, t2, t3)) {
+            matched.add(t1); matched.add(t2); matched.add(t3);
+            if (isComboFamiliaCompleta(t1, t2, t3)) comboFamilies.push(t1.element.family);
+          }
+        }
+      }
+
+      for (let c = 0; c < GRID_SIZE; c++) {
+        for (let r = 0; r < GRID_SIZE - 2; r++) {
+          const t1 = grid[r][c], t2 = grid[r+1][c], t3 = grid[r+2][c];
+          if (areTilesMatching(t1, t2, t3)) {
+            matched.add(t1); matched.add(t2); matched.add(t3);
+            if (isComboFamiliaCompleta(t1, t2, t3)) comboFamilies.push(t1.element.family);
+          }
+        }
+      }
+
+      return { matchedTiles: Array.from(matched), comboFamilies, reactions: [] };
+    }
+
+    function checkWorld1Matches() {
+      const matched = new Set();
+      const reactions = [];
+
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE - 2; c++) {
+          const t1 = grid[r][c], t2 = grid[r][c+1], t3 = grid[r][c+2];
+          const rx = checkCovalentReaction(t1, t2, t3);
+          if (rx) {
+            matched.add(t1); matched.add(t2); matched.add(t3);
+            reactions.push(rx);
+          }
+        }
+      }
+
+      for (let c = 0; c < GRID_SIZE; c++) {
+        for (let r = 0; r < GRID_SIZE - 2; r++) {
+          const t1 = grid[r][c], t2 = grid[r+1][c], t3 = grid[r+2][c];
+          const rx = checkCovalentReaction(t1, t2, t3);
+          if (rx) {
+            matched.add(t1); matched.add(t2); matched.add(t3);
+            reactions.push(rx);
+          }
+        }
+      }
+
+      return { matchedTiles: Array.from(matched), comboFamilies: [], reactions };
+    }
+
+    async function executeSwap(r1, c1, r2, c2) {
+      isAnimating = true;
+      movesCount++;
+      document.getElementById('lab-moves-count').textContent = movesCount;
+
+      const tileA = grid[r1][c1];
+      const tileB = grid[r2][c2];
+
+      grid[r1][c1] = tileB;
+      grid[r2][c2] = tileA;
+
+      tileA.r = r2; tileA.c = c2;
+      tileB.r = r1; tileB.c = c1;
+
+      await animateTileSwap(tileA, tileB);
+
+      const { matchedTiles, comboFamilies, reactions } = checkBoardMatches();
+
+      if (matchedTiles.length > 0) {
+        if (navigator.vibrate) navigator.vibrate(25);
+        if (currentWorld === 1 && latencyToFirstValidBond === 0) {
+          latencyToFirstValidBond = Math.round(performance.now() - gameStartTime);
+        }
+        await handleMatches(matchedTiles, comboFamilies, reactions);
+      } else {
+        errorsCount++;
+        if (currentWorld === 1) {
+          covalentOverloadCount++;
+          sound.playRepulsion();
+          const speech = document.getElementById('chancay-speech');
+          speech.innerHTML = "¡Repulsión de valencia! ⚡ El Oxígeno necesita <strong>2 Hidrógenos (H-O-H)</strong> para compartir electrones.";
+        } else {
+          sound.playWobble();
+        }
+
+        // Revertir intercambio
+        grid[r1][c1] = tileA;
+        grid[r2][c2] = tileB;
+        tileA.r = r1; tileA.c = c1;
+        tileB.r = r2; tileB.c = c2;
+
+        await animateTileSwap(tileA, tileB);
+      }
+
+      selectedTile = null;
+      isAnimating = false;
+    }
+
+    function animateTileSwap(tileA, tileB) {
+      return new Promise((resolve) => {
+        const startXA = tileA.x, startYA = tileA.y;
+        const startXB = tileB.x, startYB = tileB.y;
+        const destXA = tileA.c * tileSize, destYA = tileA.r * tileSize;
+        const destXB = tileB.c * tileSize, destYB = tileB.r * tileSize;
+
+        let startTime = performance.now();
+        const duration = 140;
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - (1 - progress) * (1 - progress);
+
+          tileA.x = startXA + (destXA - startXA) * ease;
+          tileA.y = startYA + (destYA - startYA) * ease;
+          tileB.x = startXB + (destXB - startXB) * ease;
+          tileB.y = startYB + (destYB - startYB) * ease;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            tileA.x = destXA; tileA.y = destYA;
+            tileB.x = destXB; tileB.y = destYB;
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       7. GESTIÓN DE COINCIDENCIAS, FRASCOS Y CASCADA
+       ------------------------------------------------------------------------- */
+    async function handleMatches(matchedTiles, comboFamilies, reactions = [], cascadeDepth = 0) {
+      if (cascadeDepth >= 5) return;
+
+      if (currentWorld === 0) {
+        const isCombo = comboFamilies.length > 0;
+        sound.playMatch(isCombo);
+
+        if (isCombo) {
+          triggerComboToast(comboFamilies[0]);
+        }
+
+        matchedTiles.forEach(tile => {
+          spawnTileParticles(tile.x + tileSize/2, tile.y + tileSize/2, tile.element.color);
+          incrementFamilyFlask(tile.element.family);
+        });
+
+        intisCount += matchedTiles.length * (isCombo ? 30 : 15);
+        document.getElementById('lab-intis-count').textContent = intisCount;
+      } else {
+        // Mundo 1: Reacciones Covalentes
+        let totalEnergy = 0;
+        reactions.forEach(rx => {
+          totalEnergy += rx.energy;
+          incrementReactorProgress(rx.flaskId, rx);
+          triggerMoleculeToast(rx);
+
+          if (rx.formula === 'H2O') {
+            sound.playWaterBond();
+          } else if (rx.formula === 'O2' || rx.formula === 'CO2') {
+            sound.playDoubleBond();
+          } else {
+            sound.playMatch();
+          }
+        });
+
+        matchedTiles.forEach(tile => {
+          spawnTileParticles(tile.x + tileSize/2, tile.y + tileSize/2, tile.element.color);
+        });
+
+        intisCount += totalEnergy > 0 ? totalEnergy : (matchedTiles.length * 15);
+        document.getElementById('lab-intis-count').textContent = intisCount;
+      }
+
+      // Animación de desaparición
+      await new Promise(resolve => {
+        let startTime = performance.now();
+        function fadeStep(now) {
+          const progress = Math.min((now - startTime) / 160, 1);
+          matchedTiles.forEach(t => {
+            t.scale = 1.0 - progress;
+            t.alpha = 1.0 - progress;
+          });
+          if (progress < 1) {
+            requestAnimationFrame(fadeStep);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(fadeStep);
+      });
+
+      // Gravedad y reposición
+      await applyGravityAndRefill(matchedTiles);
+
+      // Cascadas controladas
+      const cascade = checkBoardMatches();
+      if (cascade.matchedTiles.length > 0) {
+        await handleMatches(cascade.matchedTiles, cascade.comboFamilies, cascade.reactions, cascadeDepth + 1);
+      }
+
+      checkVictoryCondition();
+    }
+
+    function triggerComboToast(familyId) {
+      const fam = CHEMICAL_FAMILIES[familyId];
+      const toast = document.getElementById('combo-toast');
+      const title = document.getElementById('combo-title');
+      const desc = document.getElementById('combo-desc');
+      const icon = document.getElementById('combo-icon');
+      const chancaySpeech = document.getElementById('chancay-speech');
+
+      icon.textContent = fam.icon;
+      title.textContent = `¡COMBO ${fam.name.toUpperCase()}!`;
+      title.style.color = fam.color;
+      desc.textContent = fam.elements.map(e => e.symbol).join(' + ') + " sintetizados";
+
+      chancaySpeech.innerHTML = `<strong>${fam.name}:</strong> ${fam.fact}`;
+
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function triggerMoleculeToast(rx) {
+      const toast = document.getElementById('combo-toast');
+      const title = document.getElementById('combo-title');
+      const desc = document.getElementById('combo-desc');
+      const icon = document.getElementById('combo-icon');
+      const chancaySpeech = document.getElementById('chancay-speech');
+
+      icon.textContent = rx.icon;
+      title.textContent = rx.title;
+      title.style.color = rx.color;
+      desc.textContent = rx.desc;
+
+      chancaySpeech.innerHTML = `<strong>${rx.name}:</strong> ${rx.fact}`;
+
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function incrementFamilyFlask(familyId) {
+      if (familyProgress[familyId] < TARGET_MATCHES_PER_FAMILY) {
+        familyProgress[familyId]++;
+        updateFlaskUI(familyId);
+      }
+    }
+
+    function updateFlaskUI(familyId) {
+      const current = familyProgress[familyId];
+      const pct = Math.min((current / TARGET_MATCHES_PER_FAMILY) * 100, 100);
+      const lower = familyId.toLowerCase();
+
+      const fill = document.getElementById(`progress-${lower}`);
+      const item = document.getElementById(`flask-${lower}`);
+
+      if (fill) fill.style.width = pct + '%';
+      if (current >= TARGET_MATCHES_PER_FAMILY && item) {
+        item.classList.add('completed');
+      }
+
+      updateWorld0ProgressDisplay();
+    }
+
+    function incrementReactorProgress(flaskId, rx) {
+      if (reactorProgress[flaskId] !== undefined) {
+        reactorProgress[flaskId]++;
+        if (rx.formula === 'H2O') moleculesSynthesizedCount.H2O++;
+        if (rx.formula === 'O2') moleculesSynthesizedCount.O2++;
+        if (rx.formula === 'CO2') moleculesSynthesizedCount.CO2++;
+        if (flaskId === 'alotropos') moleculesSynthesizedCount.alotropos++;
+        updateReactorUI(flaskId);
+      }
+    }
+
+    function updateReactorUI(flaskId) {
+      const target = MUNDO_1_TARGETS[flaskId] || 2;
+      const current = reactorProgress[flaskId] || 0;
+      const pct = Math.min((current / target) * 100, 100);
+
+      const fill = document.getElementById(`progress-${flaskId}`);
+      const item = document.getElementById(`flask-${flaskId}`);
+
+      if (fill) fill.style.width = pct + '%';
+      if (current >= target && item) {
+        item.classList.add('completed');
+      }
+
+      updateWorld1ProgressDisplay();
+    }
+
+    function updateWorld0ProgressDisplay() {
+      let completedCount = 0;
+      Object.keys(familyProgress).forEach(k => {
+        if (familyProgress[k] >= TARGET_MATCHES_PER_FAMILY) completedCount++;
+      });
+      document.getElementById('overall-progress-text').textContent = `${completedCount} / 4 Frascos`;
+    }
+
+    function updateWorld1ProgressDisplay() {
+      let completedCount = 0;
+      Object.keys(reactorProgress).forEach(k => {
+        if (reactorProgress[k] >= MUNDO_1_TARGETS[k]) completedCount++;
+      });
+      document.getElementById('overall-progress-text').textContent = `${completedCount} / 4 Reactores`;
+    }
+
+    function applyGravityAndRefill(matchedTiles) {
+      return new Promise(resolve => {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          let emptySlots = 0;
+          for (let r = GRID_SIZE - 1; r >= 0; r--) {
+            const tile = grid[r][c];
+            if (matchedTiles.includes(tile)) {
+              emptySlots++;
+            } else if (emptySlots > 0) {
+              const targetR = r + emptySlots;
+              grid[targetR][c] = tile;
+              tile.r = targetR;
+              tile.targetY = targetR * tileSize;
+            }
+          }
+          // Rellenar espacios superiores con nuevos átomos según el mundo
+          for (let i = 0; i < emptySlots; i++) {
+            const targetR = i;
+            const newTile = {
+              r: targetR,
+              c: c,
+              element: (currentWorld === 0) ? getRandomElement() : getRandomMundo1Element(),
+              x: c * tileSize,
+              y: (targetR - emptySlots) * tileSize,
+              targetX: c * tileSize,
+              targetY: targetR * tileSize,
+              scale: 1.0,
+              alpha: 1.0,
+              isMatched: false
+            };
+            grid[targetR][c] = newTile;
+          }
+        }
+
+        let startTime = performance.now();
+        const duration = 220;
+
+        function dropStep(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          for (let r = 0; r < GRID_SIZE; r++) {
+            for (let c = 0; c < GRID_SIZE; c++) {
+              const t = grid[r][c];
+              t.y += (t.targetY - t.y) * 0.35;
+            }
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(dropStep);
+          } else {
+            for (let r = 0; r < GRID_SIZE; r++) {
+              for (let c = 0; c < GRID_SIZE; c++) {
+                grid[r][c].y = grid[r][c].targetY;
+              }
+            }
+            resolve();
+          }
+        }
+        requestAnimationFrame(dropStep);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       8. GESTIÓN DE MUNDOS, CONDICIÓN DE VICTORIA Y TELEMETRÍA EDUCAR-IA
+       ------------------------------------------------------------------------- */
+    function switchWorld(worldIdx) {
+      currentWorld = worldIdx;
+
+      document.getElementById('tab-world-0').classList.toggle('active', currentWorld === 0);
+      document.getElementById('tab-world-1').classList.toggle('active', currentWorld === 1);
+
+      const badge = document.getElementById('world-badge');
+      const hud0 = document.getElementById('hud-flasks-world0');
+      const hud1 = document.getElementById('hud-reactors-world1');
+      const missionText = document.getElementById('mission-title-text');
+      const chancaySpeech = document.getElementById('chancay-speech');
+
+      if (currentWorld === 0) {
+        badge.textContent = '🧪 MUNDO 0: LA CANTERA';
+        badge.style.background = 'linear-gradient(135deg, #E11D48, #BE123C)';
+        badge.style.boxShadow = '0 4px 12px rgba(225, 29, 72, 0.4)';
+        hud0.style.display = 'grid';
+        hud1.style.display = 'none';
+        missionText.textContent = 'MISIÓN: CLASIFICA LAS 4 FAMILIAS';
+        chancaySpeech.innerHTML = '¡Hola Mateo! 🐾 Desliza átomos para alinear <strong>3 de la misma familia</strong> y llenar los 4 frascos.';
+        updateWorld0ProgressDisplay();
+      } else {
+        badge.textContent = '💧 MUNDO 1: EL MANANTIAL';
+        badge.style.background = 'linear-gradient(135deg, #0284C7, #0369A1)';
+        badge.style.boxShadow = '0 4px 12px rgba(2, 132, 199, 0.4)';
+        hud0.style.display = 'none';
+        hud1.style.display = 'grid';
+        missionText.textContent = 'MISIÓN: SINTETIZA H₂O, O₂ Y CO₂';
+        chancaySpeech.innerHTML = '¡Bienvenido al Mundo 1! 💧 Observa los <strong>pines de valencia</strong>. Alinea <strong>2 Hidrógenos y 1 Oxígeno (H-O-H)</strong> para crear Agua.';
+        updateWorld1ProgressDisplay();
+      }
+
+      sound.init();
+      sound.playMatch(true);
+      resetGameState();
+      initBoard();
+    }
+
+    let hasWonCurrentWorld = false;
+
+    function resetGameState() {
+      movesCount = 0;
+      document.getElementById('lab-moves-count').textContent = '0';
+      gameStartTime = performance.now();
+      firstInteractionTime = 0;
+      errorsCount = 0;
+      rageClicksCount = 0;
+      covalentOverloadCount = 0;
+      latencyToFirstValidBond = 0;
+      hasWonCurrentWorld = false;
+    }
+
+    function checkVictoryCondition() {
+      if (hasWonCurrentWorld) return;
+
+      if (currentWorld === 0) {
+        const allCompleted = Object.keys(familyProgress).every(k => familyProgress[k] >= TARGET_MATCHES_PER_FAMILY);
+        if (allCompleted) {
+          hasWonCurrentWorld = true;
+          sound.playVictory();
+          sendMundo0Telemetry();
+
+          document.getElementById('victory-modal-icon').textContent = '🏆🧪✨';
+          document.getElementById('victory-modal-title').textContent = '¡MUNDO 0 COMPLETADO!';
+          document.getElementById('victory-modal-desc').textContent = '¡Excelente trabajo, Mateo! Has clasificado con éxito a las grandes familias químicas de la Tierra.';
+          document.getElementById('victory-info-label').textContent = '🔬 Desbloqueo del Reactor de Enlaces:';
+          document.getElementById('victory-info-text').innerHTML = 'En el <strong>Mundo 1</strong>, los átomos desplegarán conectores de valencia magnéticos para sintetizar moléculas de <strong>Agua (H₂O)</strong> y <strong>Oxígeno (O₂)</strong>.';
+          const btn = document.getElementById('btn-victory-action');
+          btn.textContent = '🚀 ¡Avanzar a Mundo 1! ➔';
+          btn.style.background = 'linear-gradient(135deg, #0284C7, #0369A1)';
+
+          document.getElementById('victory-modal').style.display = 'flex';
+        }
+      } else {
+        const allCompleted = Object.keys(reactorProgress).every(k => reactorProgress[k] >= MUNDO_1_TARGETS[k]);
+        if (allCompleted) {
+          hasWonCurrentWorld = true;
+          sound.playVictory();
+          sendMundo1Telemetry();
+
+          document.getElementById('victory-modal-icon').textContent = '🏆🌊✨';
+          document.getElementById('victory-modal-title').textContent = '¡MUNDO 1 COMPLETADO: REACTOR CALIBRADO!';
+          document.getElementById('victory-modal-desc').textContent = '¡Extraordinario, Mateo! Has sintetizado Agua (H₂O), Oxígeno (O₂) y Dióxido de Carbono (CO₂) dominando los enlaces covalentes.';
+          document.getElementById('victory-info-label').textContent = '⚡ Desafío Siguiente: Las Salinas de Maras';
+          document.getElementById('victory-info-text').innerHTML = 'En el <strong>Mundo 2</strong>, los iones de Sodio (Na⁺) y Cloro (Cl⁻) se atraerán electrostáticamente para formar cristales de <strong>Sal Común (NaCl)</strong>.';
+          const btn = document.getElementById('btn-victory-action');
+          btn.textContent = '🎮 ¡Jugar Otra Vez Mundo 1!';
+          btn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+
+          document.getElementById('victory-modal').style.display = 'flex';
+        }
+      }
+    }
+
+    function advanceToMundo1() {
+      document.getElementById('victory-modal').style.display = 'none';
+      switchWorld(1);
+    }
+
+    function handleVictoryAction() {
+      if (currentWorld === 0) {
+        advanceToMundo1();
+      } else {
+        replayCurrentWorld();
+      }
+    }
+
+    function replayCurrentWorld() {
+      document.getElementById('victory-modal').style.display = 'none';
+      if (currentWorld === 0) {
+        Object.keys(familyProgress).forEach(k => {
+          familyProgress[k] = 0;
+          updateFlaskUI(k);
+        });
+      } else {
+        Object.keys(reactorProgress).forEach(k => {
+          reactorProgress[k] = 0;
+          updateReactorUI(k);
+        });
+      }
+      resetGameState();
+      initBoard();
+    }
+
+    async function sendMundo0Telemetry() {
+      const elapsedMs = Math.round(performance.now() - gameStartTime);
+      const latencyMs = Math.round(firstInteractionTime > 0 ? (firstInteractionTime - gameStartTime) : 2500);
+
+      const payload = {
+        student_id: 'estudiante_01',
+        student_name: 'Mateo Rossi',
+        game_id: 'enlace-crush-mundo0',
+        time_elapsed_ms: elapsedMs,
+        errors_count: errorsCount,
+        rage_clicks: rageClicksCount,
+        status: 'completed',
+        metrics: {
+          world_id: 'mundo_0_cantera_familias',
+          cognitive_latency_ms: latencyMs,
+          total_moves: movesCount,
+          families_classified: ['ALCALINOS', 'HALOGENOS', 'GASES', 'NOMETALES']
+        }
+      };
+
+      try {
+        const res = await fetch('/api/telemetry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        console.log("📡 Telemetría Mundo 0 enviada a EducarIA:", data.data?.semaforo);
+      } catch (err) {
+        console.log("💾 Guardado local offline");
+      }
+    }
+
+    async function sendMundo1Telemetry() {
+      const elapsedMs = Math.round(performance.now() - gameStartTime);
+      const latencyMs = Math.round(latencyToFirstValidBond > 0 ? latencyToFirstValidBond : (firstInteractionTime - gameStartTime));
+
+      const payload = {
+        student_id: 'estudiante_01',
+        student_name: 'Mateo Rossi',
+        game_id: 'enlace-crush-mundo1',
+        time_elapsed_ms: elapsedMs,
+        errors_count: errorsCount,
+        rage_clicks: rageClicksCount,
+        status: 'completed',
+        metrics: {
+          world_id: 'mundo_1_manantial_covalentes',
+          cognitive_latency_ms: latencyMs,
+          covalent_overload_count: covalentOverloadCount,
+          total_moves: movesCount,
+          molecules_synthesized: moleculesSynthesizedCount
+        }
+      };
+
+      try {
+        const res = await fetch('/api/telemetry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        console.log("📡 Telemetría Mundo 1 enviada a EducarIA:", data.data?.semaforo);
+      } catch (err) {
+        console.log("💾 Guardado local offline");
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. MOTOR DE PARTÍCULAS (Object Pooling)
+       ------------------------------------------------------------------------- */
+    function spawnTileParticles(cx, cy, color) {
+      for (let i = 0; i < 8; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3 + 1.5;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          decay: Math.random() * 0.04 + 0.03,
+          color: color,
+          size: Math.random() * 4 + 3
+        });
+      }
+    }
+
+    function updateParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+    }
+
+    function drawParticles() {
+      particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       10. BUCLE DE RENDERIZADO A 60 FPS (Canvas 2D)
+       ------------------------------------------------------------------------- */
+    function renderLoop() {
+      // 1. Limpiar fondo
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 2. Dibujar cuadrícula base sutil
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= GRID_SIZE; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * tileSize, 0);
+        ctx.lineTo(i * tileSize, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * tileSize);
+        ctx.lineTo(canvas.width, i * tileSize);
+        ctx.stroke();
+      }
+
+      // 3. Dibujar átomos
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const tile = grid[r] ? grid[r][c] : null;
+          if (tile) {
+            drawAtomTile(tile);
+          }
+        }
+      }
+
+      // 4. Dibujar partículas
+      updateParticles();
+      drawParticles();
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    function drawAtomTile(tile) {
+      const cx = tile.x + tileSize / 2;
+      const cy = tile.y + tileSize / 2;
+      const radius = (tileSize * 0.40) * tile.scale;
+
+      ctx.save();
+      ctx.globalAlpha = tile.alpha;
+
+      // Resaltado de selección
+      if (selectedTile && selectedTile.r === tile.r && selectedTile.c === tile.c) {
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // En Mundo 1: Dibujar pines y orbitales de valencia magnéticos
+      if (currentWorld === 1 && tile.element.valence) {
+        const val = tile.element.valence;
+        const orbitRadius = (radius + 5.5) * tile.scale;
+
+        // Anillo orbital sutil
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, orbitRadius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Dibujar conectores y electrones de valencia
+        for (let v = 0; v < val; v++) {
+          const angle = (v * (2 * Math.PI / val)) - Math.PI / 2;
+          const pinX = cx + Math.cos(angle) * orbitRadius;
+          const pinY = cy + Math.sin(angle) * orbitRadius;
+
+          // Brazo conector magnético
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+          ctx.lineTo(pinX, pinY);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Electrón de valencia brillante en la punta
+          ctx.beginPath();
+          ctx.arc(pinX, pinY, 3.2 * tile.scale, 0, Math.PI * 2);
+          ctx.fillStyle = '#E0F2FE';
+          ctx.shadowColor = '#38BDF8';
+          ctx.shadowBlur = 6;
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      // Sombra exterior sutil
+      ctx.shadowColor = tile.element.color;
+      ctx.shadowBlur = 8;
+
+      // Gradiente esférico (aspecto de gema/átomo 3D)
+      const grad = ctx.createRadialGradient(cx - radius*0.3, cy - radius*0.3, radius*0.1, cx, cy, radius);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.3, tile.element.color);
+      grad.addColorStop(1, tile.element.colorDark);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Borde del núcleo atómico
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Símbolo Químico
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${Math.round(tileSize * 0.34)}px 'Fredoka', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tile.element.symbol, cx, cy - 1);
+
+      // Indicador en la esquina superior derecha: electrones de valencia o carga
+      ctx.font = `700 ${Math.round(tileSize * 0.17)}px 'Inter', sans-serif`;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      const badgeText = (currentWorld === 1 && tile.element.valence) ? `${tile.element.valence}e⁻` : tile.element.charge;
+      ctx.fillText(badgeText, cx + radius*0.56, cy - radius*0.48);
+
+      ctx.restore();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AprenderIA | Arcade STEAM & Menú de Minijuegos</title>
+  <link rel="stylesheet" href="/styles/mondrian-new.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Luckiest+Guy&family=Bungee&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       ARCADE STEAM HUB - HIGH CONTRAST PLAYFUL EDTECH DESIGN
+       ========================================================================== */
+    .arcade-container {
+      padding: 16px 20px 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Back & Top Header Bar */
+    .arcade-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .btn-back-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.06);
+      color: #333;
+      padding: 6px 14px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .btn-back-hub:hover {
+      background: rgba(0, 0, 0, 0.12);
+      transform: translateX(-2px);
+    }
+
+    /* Mascot Banner */
+    .arcade-hero-intro {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .arcade-hero-intro img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+      animation: floatMascot 3s ease-in-out infinite;
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Filters / STEAM Pills */
+    .steam-filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .steam-filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .steam-pill {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .steam-pill:hover, .steam-pill.active {
+      background: var(--mondrian-black);
+      color: #FFF;
+      border-color: var(--mondrian-black);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-1px);
+    }
+
+    /* Games Grid */
+    .games-catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 600px) {
+      .games-catalog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .game-card-hub {
+      background: #FFFFFF;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .game-card-hub:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 69, 134, 0.25);
+    }
+
+    .game-card-cover {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+
+    .game-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .game-meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-science { background: #E0F2FE; color: #0369A1; }
+    .tag-robotics { background: #FEF3C7; color: #B45309; }
+    .tag-code { background: #EDE9FE; color: #6D28D9; }
+    .tag-math { background: #DCFCE7; color: #15803D; }
+    .tag-reflex { background: #FFE4E6; color: #BE123C; }
+
+    .game-card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .game-card-desc {
+      font-size: 0.75rem;
+      color: #555;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .game-cognitive-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: #666;
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .btn-play-game {
+      width: 100%;
+      background: linear-gradient(135deg, #004586, #0063BE);
+      color: #FFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 69, 134, 0.25);
+    }
+
+    .btn-play-game:hover {
+      background: linear-gradient(135deg, #003666, #004586);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 69, 134, 0.35);
+    }
+
+    .btn-play-game.btn-red {
+      background: linear-gradient(135deg, #E52521, #FF4B47);
+      box-shadow: 0 4px 14px rgba(229, 37, 33, 0.25);
+    }
+    .btn-play-game.btn-red:hover {
+      background: linear-gradient(135deg, #C71B17, #E52521);
+    }
+
+    .btn-play-game.btn-gold {
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+      color: #FFF;
+    }
+
+    /* Live Telemetry Floating Toast */
+    .telemetry-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .telemetry-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modals & Game Overlays */
+    .game-modal-shell {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      padding: 16px;
+    }
+
+    .game-modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .game-modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .game-modal-close {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      transition: all 0.2s ease;
+    }
+    .game-modal-close:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-frame-wrapper">
+    <div class="mobile-frame" id="app-container">
+      
+      <!-- Top Global Header (Mateo & Intis) -->
+      <header class="game-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #004586, #0063BE); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: #fff; box-shadow: 0 4px 12px rgba(0,69,134,0.3);">M</div>
+          <div>
+            <div id="student-name-display" style="font-weight: 800; font-size: 0.9rem;">Mateo Rossi</div>
+            <span style="font-size: 0.7rem; color: #666; font-weight: 600;">6to Primaria • Modo Offline</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 6px; background: rgba(247, 208, 0, 0.2); padding: 6px 12px; border-radius: 100px; border: 1px solid rgba(247, 208, 0, 0.4);">
+            <span style="font-size: 0.85rem; font-weight: 800; color: #8A6D00;">🪙 <span id="seeds-count">150</span> Intis</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Arcade Content Container -->
+      <main class="arcade-container">
+        
+        <!-- Navigation bar with Back button -->
+        <div class="arcade-top-nav">
+          <a href="/aprender-ia/index.html" class="btn-back-hub">
+            ← Volver al Hub
+          </a>
+          <span style="font-size: 0.7rem; font-weight: 800; color: #00875A; background: rgba(0,135,90,0.1); padding: 4px 10px; border-radius: 100px;">
+            📡 Telemetría EducarIA Activa
+          </span>
+        </div>
+
+        <!-- Chancay Mascot Guidance Card -->
+        <div class="arcade-hero-intro">
+          <img src="/images/chancay/chancay-tada.png" alt="Chancay Arcade">
+          <div>
+            <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 800; color: #111; margin-bottom: 2px;">
+              ¡Bienvenido al Laboratorio Arcade STEAM! 🎮⚡
+            </h3>
+            <p style="font-size: 0.75rem; color: #555; line-height: 1.3; margin: 0;">
+              Elige cualquier desafío para jugar o probar. El sistema evalúa silenciosamente tu razonamiento y envía métricas de aprendizaje al panel del profesor.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEAM Filters Tabs -->
+        <div class="steam-filter-scroll">
+          <button class="steam-pill active" onclick="filterGames('all', this)">🌟 Todos (7)</button>
+          <button class="steam-pill" onclick="filterGames('science', this)">🔬 Ciencias & Química</button>
+          <button class="steam-pill" onclick="filterGames('robotics', this)">⚡ Robótica & Circuitos</button>
+          <button class="steam-pill" onclick="filterGames('code', this)">💻 Código & Algoritmos</button>
+          <button class="steam-pill" onclick="filterGames('math', this)">🧮 Matemáticas</button>
+          <button class="steam-pill" onclick="filterGames('reflex', this)">⏱️ Reacción Rápida (3s)</button>
+        </div>
+
+        <!-- Games Grid Catalog -->
+        <div class="games-catalog-grid" id="games-grid">
+          
+          <!-- JUEGO NUEVO DESTACADO: ECO-RUNNER ANDINO (BIOLOGÍA / ECOLOGÍA) -->
+          <div class="game-card-hub" data-category="science" style="border: 2px solid #10B981;">
+            <div style="position: absolute; top: 10px; left: 10px; z-index: 5; background: linear-gradient(135deg, #10B981, #059669); color: #FFF; font-size: 0.65rem; font-weight: 800; padding: 4px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);">
+              🌿 NUEVO • MUNDO 1 JUGABLE
+            </div>
+            <img src="/images/paisaje_andino_fondo.jpg" class="game-card-cover" alt="Eco-Runner Andino">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-science">🌿 Biología</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">☀️ Red Trófica 3 Carriles</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Eco-Runner Andino: La Red Trófica 🌿</h4>
+              <p class="game-card-desc">
+                ¡Corre por 3 senderos del Huascarán! Demuestra cómo fluye la energía solar a través de productores (Ichu), herbívoros (Vicuñas), depredadores (Zorros) y hongos descomponedores.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>🍃</span> <strong>Telemetría:</strong> Dirección de flujo energético, inversiones tróficas y reflejos.
+              </div>
+              <a href="/aprender-ia/eco-runner.html" class="btn-play-game" style="background: linear-gradient(135deg, #10B981, #059669); text-decoration: none;">
+                🎮 ¡CORRER MUNDO 1 AHORA! ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- JUEGO DESTACADO: ENLACE CRUSH (QUÍMICA / MUNDOS 0 Y 1) -->
+          <div class="game-card-hub" data-category="science" style="border: 2px solid #0284C7;">
+            <div style="position: absolute; top: 10px; left: 10px; z-index: 5; background: linear-gradient(135deg, #0284C7, #0369A1); color: #FFF; font-size: 0.65rem; font-weight: 800; padding: 4px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);">
+              🧪 NUEVO • MUNDOS 0 Y 1
+            </div>
+            <img src="/images/games/banner-chem-lab.png" class="game-card-cover" alt="Enlace Crush">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-science">🔬 Química</span>
+                <span class="meta-tag" style="background:#E0F2FE; color:#0369A1;">💧 Enlaces Covalentes</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Enlace Crush: La Cantera y El Manantial 💧</h4>
+              <p class="game-card-desc">
+                ¡El laboratorio molecular de Chancay se expande! Clasifica las 4 familias químicas en el <strong>Mundo 0</strong> y sintetiza moléculas de <strong>Agua (H₂O)</strong> y <strong>Oxígeno (O₂)</strong> en el <strong>Mundo 1</strong> con pines de valencia magnéticos.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>🧬</span> <strong>Telemetría:</strong> Familias, valencias atómicas y sobrecarga covalente.
+              </div>
+              <a href="/aprender-ia/enlace-crush.html" class="btn-play-game" style="background: linear-gradient(135deg, #0284C7, #0369A1); text-decoration: none;">
+                🎮 ¡JUGAR MUNDOS 0 Y 1 AHORA! ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- JUEGO 1: MISIÓN CIRCUITOS (Robótica) -->
+          <div class="game-card-hub" data-category="robotics">
+            <img src="/images/games/banner-circuitos.png" class="game-card-cover" alt="Misión Circuitos">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-robotics">⚡ Robótica</span>
+                <span class="meta-tag" style="background:#E2E8F0; color:#334155;">⭐ Nivel 1</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Misión Circuitos ⚡</h4>
+              <p class="game-card-desc">
+                El diodo LED corre peligro con una batería de 9V. Conecta el componente de resistencia adecuado para limitar el flujo de corriente sin fundir el prototipo.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>🧠</span> <strong>Telemetría:</strong> Razonamiento causal y prevención de errores.
+              </div>
+              <button class="btn-play-game" onclick="openCircuitModal()">
+                🎮 ¡JUGAR RETO DE CIRCUITOS!
+              </button>
+            </div>
+          </div>
+
+          <!-- JUEGO 2: ALGORITMO MARS ROVER (Programación) -->
+          <div class="game-card-hub" data-category="code">
+            <img src="/images/games/banner-1.png" class="game-card-cover" alt="Mars Rover">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-code">💻 Algoritmos</span>
+                <span class="meta-tag" style="background:#E2E8F0; color:#334155;">⭐ Nivel 1</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Mars Rover: Esquiva la Grieta 🤖</h4>
+              <p class="game-card-desc">
+                Programa la secuencia de comandos óptima para que el Rover esquive una roca marciana y alcance la base de recarga sin caer al vacío.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>🗺️</span> <strong>Telemetría:</strong> Planificación secuencial y visión espacial.
+              </div>
+              <button class="btn-play-game btn-gold" onclick="openRoverModal()">
+                🎮 ¡PROGRAMAR EL ROVER!
+              </button>
+            </div>
+          </div>
+
+          <!-- JUEGO 3: LLUVIA QUÍMICA 2D (Ciencias) -->
+          <div class="game-card-hub" data-category="science">
+            <img src="/images/games/banner-lluvia-quimica.png" class="game-card-cover" alt="Lluvia Química">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-science">🔬 Ciencias</span>
+                <span class="meta-tag" style="background:#FFE4E6; color:#BE123C;">🔥 Arcade 2D</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Chancay: Lluvia Química 🧪</h4>
+              <p class="game-card-desc">
+                Minijuego interactivo en Canvas 2D. Atrapa con el matraz de Chancay únicamente los Gases Nobles (He, Ne, Ar, Kr) y esquiva elementos reactivos.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>⚡</span> <strong>Telemetría:</strong> Atención sostenida, reflejos y clasificación.
+              </div>
+              <a href="/aprender-ia/biblioteca.html" class="btn-play-game btn-red" style="text-decoration:none;">
+                🎮 ¡ABRIR ARCADE 2D!
+              </a>
+            </div>
+          </div>
+
+          <!-- JUEGO 4: QUÍMICA VOLÁTIL (Reacción Rápida 3s / Stroop) -->
+          <div class="game-card-hub" data-category="reflex">
+            <img src="/images/games/banner-chem-lab.png" class="game-card-cover" alt="Química Volátil">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-reflex">⏱️ 3 Segundos</span>
+                <span class="meta-tag" style="background:#FEF3C7; color:#B45309;">⚡ Stroop Test</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Química Volátil (Test de Reflejos) 💥</h4>
+              <p class="game-card-desc">
+                ¡El laboratorio va a explotar! Toca rápidamente el tubo donde el COLOR de la sustancia coincida exactamente con el NOMBRE antes de 3.0s.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>⏱️</span> <strong>Telemetría:</strong> Latencia pura de decisión e inhibición cognitiva.
+              </div>
+              <button class="btn-play-game btn-red" onclick="openStroopModal()">
+                🎮 ¡PROBAR REFLEJOS (3s)!
+              </button>
+            </div>
+          </div>
+
+          <!-- JUEGO 5: MISIÓN HACKER (Pensamiento Computacional) -->
+          <div class="game-card-hub" data-category="code">
+            <img src="/images/games/banner-hacker.png" class="game-card-cover" alt="Misión Hacker">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-code">💻 Python</span>
+                <span class="meta-tag" style="background:#E2E8F0; color:#334155;">⭐ Nivel 2</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Misión Hacker: Bucles del Servidor 💻</h4>
+              <p class="game-card-desc">
+                El servidor local NOMAD necesita mantener viva la red del salón. Identifica la sintaxis correcta del bucle infinito en Python.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>🔍</span> <strong>Telemetría:</strong> Detección de sintaxis y lógica booleana.
+              </div>
+              <button class="btn-play-game" onclick="openHackerModal()">
+                🎮 ¡ANALIZAR CÓDIGO!
+              </button>
+            </div>
+          </div>
+
+          <!-- JUEGO 6: PUENTE DE ECUACIONES (Matemáticas Andinas) -->
+          <div class="game-card-hub" data-category="math">
+            <img src="/images/games/banner-ecuaciones.png" class="game-card-cover" alt="Puente de Ecuaciones">
+            <div class="game-card-body">
+              <div class="game-meta-tags">
+                <span class="meta-tag tag-math">🧮 Matemáticas</span>
+                <span class="meta-tag" style="background:#E2E8F0; color:#334155;">⭐ Nivel 1</span>
+                <span class="meta-tag" style="background:#DCFCE7; color:#166534;">✅ JUGABLE</span>
+              </div>
+              <h4 class="game-card-title">Puente de Ecuaciones 🧮</h4>
+              <p class="game-card-desc">
+                Calcula la carga faltante para que el puente colgante andino no colapse. Despeja la variable X en tiempo real con precisión matemática.
+              </p>
+              <div class="game-cognitive-indicator">
+                <span>⚖️</span> <strong>Telemetría:</strong> Precisión en cálculo mental y tiempo de duda.
+              </div>
+              <button class="btn-play-game btn-gold" onclick="openMathModal()">
+                🎮 ¡RESOLVER ECUACIÓN!
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: MISIÓN CIRCUITOS ELECTRÓNICOS
+       ========================================================================= -->
+  <div class="game-modal-shell" id="modal-circuito">
+    <div class="game-modal-box">
+      <div class="game-modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">⚡</span>
+          <div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0;">DESAFÍO: CIRCUITO DE 9V</h3>
+            <span style="font-size:0.7rem; color:#64748B;">Materia: Robótica & Electrónica</span>
+          </div>
+        </div>
+        <button class="game-modal-close" onclick="closeModal('modal-circuito')">×</button>
+      </div>
+      <div style="padding: 16px;">
+        <div style="background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 14px; padding: 12px; margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; color: #92400E; margin-bottom: 4px; font-weight: 800;">¿Cómo evitas que el diodo LED se queme?</h4>
+          <p style="font-size: 0.75rem; color: #78350F; margin: 0;">Selecciona el componente adecuado para intercalar entre la batería de 9V y el LED.</p>
+        </div>
+
+        <div style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 8px;">[ Batería 9V ] ➔ <span id="circuito-slot" style="background:#FFF; padding: 4px 10px; border-radius: 6px; border: 1px solid #94A3B8; color:#0284C7;">[ ¿Qué colocas aquí? ]</span> ➔ [ Diodo LED ]</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <button class="steam-pill" style="padding: 12px; text-align: center; border-radius: 12px;" onclick="chooseCircuito('resistencia', this)">Resistencia (220Ω)</button>
+          <button class="steam-pill" style="padding: 12px; text-align: center; border-radius: 12px;" onclick="chooseCircuito('cable', this)">Cable Directo</button>
+          <button class="steam-pill" style="padding: 12px; text-align: center; border-radius: 12px;" onclick="chooseCircuito('interruptor', this)">Interruptor Abierto</button>
+          <button class="steam-pill" style="padding: 12px; text-align: center; border-radius: 12px;" onclick="chooseCircuito('condensador', this)">Condensador 100uF</button>
+        </div>
+
+        <button class="btn-play-game" onclick="submitCircuito()">
+          ✅ Confirmar y Enviar Telemetría
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: MARS ROVER ALGORITMO
+       ========================================================================= -->
+  <div class="game-modal-shell" id="modal-rover">
+    <div class="game-modal-box">
+      <div class="game-modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">🤖</span>
+          <div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0;">DESAFÍO: MARS ROVER</h3>
+            <span style="font-size:0.7rem; color:#64748B;">Materia: Pensamiento Computacional</span>
+          </div>
+        </div>
+        <button class="game-modal-close" onclick="closeModal('modal-rover')">×</button>
+      </div>
+      <div style="padding: 16px;">
+        <div style="background: #EFF6FF; border: 1.5px solid #3B82F6; border-radius: 14px; padding: 12px; margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; color: #1E40AF; margin-bottom: 4px; font-weight: 800;">¡Programa la ruta segura en Marte!</h4>
+          <p style="font-size: 0.75rem; color: #1E3A8A; margin: 0;">Hay una gran roca en la trayectoria directa. ¿Cuál secuencia de instrucciones llevará al Rover a la meta?</p>
+        </div>
+
+        <div style="background: #1E293B; color: #FFF; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 16px; font-family: monospace; font-size: 0.85rem;">
+          🚀 [Inicio] ➔ 🪨 [Obstáculo] ➔ 🏁 [Meta]
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+          <button class="steam-pill" style="padding: 10px 14px; text-align: left; border-radius: 12px;" onclick="chooseRover('correct', this)">
+            A) Avanzar 1 ➔ Girar Derecha ➔ Avanzar 1 ➔ Girar Izquierda ➔ Avanzar 1
+          </button>
+          <button class="steam-pill" style="padding: 10px 14px; text-align: left; border-radius: 12px;" onclick="chooseRover('crash', this)">
+            B) Avanzar 2 Pasos en Línea Recta Directo
+          </button>
+          <button class="steam-pill" style="padding: 10px 14px; text-align: left; border-radius: 12px;" onclick="chooseRover('back', this)">
+            C) Girar 180° y Retroceder
+          </button>
+        </div>
+
+        <button class="btn-play-game btn-gold" onclick="submitRover()">
+          🚀 Ejecutar Algoritmo en el Rover
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: QUÍMICA VOLÁTIL (STROOP TEST 3s)
+       ========================================================================= -->
+  <div class="game-modal-shell" id="modal-stroop">
+    <div class="game-modal-box">
+      <div class="game-modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">💥</span>
+          <div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0;">QUÍMICA VOLÁTIL (3 SEGUNDOS)</h3>
+            <span style="font-size:0.7rem; color:#BE123C;">Prueba Cognitiva de Reflejos & Inhibición</span>
+          </div>
+        </div>
+        <button class="game-modal-close" onclick="closeStroopModal()">×</button>
+      </div>
+      <div style="padding: 16px; text-align: center;">
+        
+        <!-- Timer Bar -->
+        <div style="width: 100%; height: 8px; background: #E2E8F0; border-radius: 100px; overflow: hidden; margin-bottom: 14px;">
+          <div id="stroop-timer-bar" style="width: 100%; height: 100%; background: #E11D48; transition: width 0.05s linear;"></div>
+        </div>
+
+        <div style="background: #FFF1F2; border: 1.5px solid #FDA4AF; border-radius: 14px; padding: 12px; margin-bottom: 14px;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #9F1239; text-transform: uppercase;">¡ATENCIÓN! REGLA ESTRICTA:</div>
+          <p style="font-size: 0.8rem; color: #881337; margin: 4px 0 0 0; font-weight: 700;">
+            Toca el botón donde el COLOR DEL TEXTO coincida con la PALABRA escrita. ¡Tienes 3 segundos!
+          </p>
+        </div>
+
+        <!-- Stroop Word Challenge Display -->
+        <div style="background: #0F172A; border-radius: 16px; padding: 24px; margin-bottom: 16px; box-shadow: inset 0 0 20px rgba(0,0,0,0.5);">
+          <div style="font-size: 0.72rem; color: #94A3B8; margin-bottom: 6px; font-weight: 700;">REACTIVO EXPUESTO:</div>
+          <div id="stroop-display-word" style="font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 900; letter-spacing: 1px;">
+            AZUL
+          </div>
+        </div>
+
+        <!-- 3 Tubes Options -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <button id="stroop-btn-0" class="btn-play-game" style="padding: 14px 8px; font-size: 0.85rem;" onclick="answerStroop(0)">Tubo 1</button>
+          <button id="stroop-btn-1" class="btn-play-game" style="padding: 14px 8px; font-size: 0.85rem;" onclick="answerStroop(1)">Tubo 2</button>
+          <button id="stroop-btn-2" class="btn-play-game" style="padding: 14px 8px; font-size: 0.85rem;" onclick="answerStroop(2)">Tubo 3</button>
+        </div>
+
+        <button id="btn-start-stroop" class="btn-play-game btn-red" onclick="startStroopRound()">
+          ⚡ ¡INICIAR CUENTA REGRESIVA!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: MISIÓN HACKER PYTHON
+       ========================================================================= -->
+  <div class="game-modal-shell" id="modal-hacker">
+    <div class="game-modal-box">
+      <div class="game-modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">💻</span>
+          <div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0;">MISIÓN HACKER: BUCLES PYTHON</h3>
+            <span style="font-size:0.7rem; color:#64748B;">Materia: Pensamiento Computacional</span>
+          </div>
+        </div>
+        <button class="game-modal-close" onclick="closeModal('modal-hacker')">×</button>
+      </div>
+      <div style="padding: 16px;">
+        <div style="background: #F3E8FF; border: 1.5px solid #C084FC; border-radius: 14px; padding: 12px; margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; color: #6B21A8; margin-bottom: 4px; font-weight: 800;">Mantener activo el servidor local NOMAD</h4>
+          <p style="font-size: 0.75rem; color: #581C87; margin: 0;">¿Cuál de las siguientes declaraciones crea un bucle infinito válido en Python para atender peticiones continuas sin internet?</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+          <button class="steam-pill" style="padding: 12px; font-family: monospace; font-size: 0.85rem; text-align: left; border-radius: 12px;" onclick="chooseHacker('1', this)">
+            1) while True:
+          </button>
+          <button class="steam-pill" style="padding: 12px; font-family: monospace; font-size: 0.85rem; text-align: left; border-radius: 12px;" onclick="chooseHacker('2', this)">
+            2) loop infinity:
+          </button>
+          <button class="steam-pill" style="padding: 12px; font-family: monospace; font-size: 0.85rem; text-align: left; border-radius: 12px;" onclick="chooseHacker('3', this)">
+            3) repeat until end:
+          </button>
+        </div>
+
+        <button class="btn-play-game" onclick="submitHacker()">
+          💻 Verificar Sintaxis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: PUENTE DE ECUACIONES
+       ========================================================================= -->
+  <div class="game-modal-shell" id="modal-math">
+    <div class="game-modal-box">
+      <div class="game-modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:1.3rem;">🧮</span>
+          <div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0;">PUENTE DE ECUACIONES</h3>
+            <span style="font-size:0.7rem; color:#64748B;">Materia: Aritmética & Álgebra Andina</span>
+          </div>
+        </div>
+        <button class="game-modal-close" onclick="closeModal('modal-math')">×</button>
+      </div>
+      <div style="padding: 16px;">
+        <div style="background: #DCFCE7; border: 1.5px solid #22C55E; border-radius: 14px; padding: 12px; margin-bottom: 14px;">
+          <h4 style="font-size: 0.85rem; color: #166534; margin-bottom: 4px; font-weight: 800;">Balance de Tensión del Puente</h4>
+          <p style="font-size: 0.75rem; color: #14532D; margin: 0;">Para que el convoy científico cruce el cañón andino, el valor de equilibrio es 14. Despeja el valor de X:</p>
+        </div>
+
+        <div style="background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 16px; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; color: #0F172A;">
+          2X + 4 = 14
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <button class="steam-pill" style="padding: 14px; font-size: 1rem; font-weight: 900; text-align: center; border-radius: 12px;" onclick="chooseMath('3', this)">X = 3</button>
+          <button class="steam-pill" style="padding: 14px; font-size: 1rem; font-weight: 900; text-align: center; border-radius: 12px;" onclick="chooseMath('5', this)">X = 5</button>
+          <button class="steam-pill" style="padding: 14px; font-size: 1rem; font-weight: 900; text-align: center; border-radius: 12px;" onclick="chooseMath('7', this)">X = 7</button>
+        </div>
+
+        <button class="btn-play-game btn-gold" onclick="submitMath()">
+          ⚖️ Calibrar Puente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-time Telemetry Toast Notification -->
+  <div class="telemetry-toast" id="telemetry-toast">
+    <span id="toast-icon">📡</span>
+    <span id="toast-message">Telemetría registrada exitosamente</span>
+  </div>
+
+  <!-- Floating Responsive View Mode Toggle Button -->
+  <button class="view-toggle-btn" id="toggle-view-btn" onclick="toggleScreenMode()">
+    <span>📱 Modo: Teléfono</span>
+  </button>
+
+  <script src="/js/responsive-mode.js"></script>
+
+  <!-- =========================================================================
+       ARCADE CLIENT LOGIC & REAL-TIME TELEMETRY ENGINE
+       ========================================================================= -->
+  <script>
+    // Telemetry session metrics
+    let sessionGameStartTime = Date.now();
+    let currentErrors = 0;
+    let rageClicksCounter = 0;
+    let clickTimestamps = [];
+
+    // Global rage click tracking
+    window.addEventListener('click', () => {
+      const now = Date.now();
+      clickTimestamps.push(now);
+      clickTimestamps = clickTimestamps.filter(t => now - t <= 500);
+      if (clickTimestamps.length >= 3) {
+        rageClicksCounter++;
+        clickTimestamps = [];
+      }
+    }, true);
+
+    // Filters logic
+    function filterGames(category, btnElement) {
+      document.querySelectorAll('.steam-pill').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('.game-card-hub');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      sessionGameStartTime = Date.now();
+      currentErrors = 0;
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Toast feedback
+    function showToast(message, icon = '📡') {
+      const toast = document.getElementById('telemetry-toast');
+      const msg = document.getElementById('toast-message');
+      const icn = document.getElementById('toast-icon');
+      msg.textContent = message;
+      icn.textContent = icon;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+
+    // Central Telemetry Sender
+    async function sendTelemetry(gameId, isSuccess, customErrors = 0) {
+      const elapsedMs = Date.now() - sessionGameStartTime;
+      const totalErrors = currentErrors + customErrors;
+
+      const payload = {
+        student_id: 'estudiante_01',
+        student_name: 'Mateo Rossi',
+        game_id: gameId,
+        time_elapsed_ms: elapsedMs,
+        errors_count: totalErrors,
+        rage_clicks: rageClicksCounter,
+        status: isSuccess ? 'completed' : 'failed'
+      };
+
+      try {
+        const response = await fetch('/api/telemetry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        
+        if (result.success && result.data) {
+          const semaforo = result.data.semaforo;
+          const icon = semaforo === 'VERDE' ? '🟢' : (semaforo === 'AMARILLO' ? '🟡' : '🔴');
+          showToast(`EducarIA [${semaforo} ${icon}]: ${elapsedMs}ms, ${totalErrors} err. (+100 Intis 🪙)`, icon);
+          
+          // Increment seeds display
+          const seedsEl = document.getElementById('seeds-count');
+          if (seedsEl && isSuccess) {
+            seedsEl.textContent = parseInt(seedsEl.textContent || '150') + 100;
+          }
+        }
+      } catch (err) {
+        showToast(`Modo 100% Offline: Misión guardada localmente`, '💾');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       1. CIRCUITO ELECTRÓNICO LOGIC
+       ------------------------------------------------------------------------- */
+    let selectedCircuito = null;
+    function openCircuitModal() {
+      selectedCircuito = null;
+      document.getElementById('circuito-slot').textContent = '[ ¿Qué colocas aquí? ]';
+      openModal('modal-circuito');
+    }
+
+    function chooseCircuito(comp, btn) {
+      selectedCircuito = comp;
+      const labels = {
+        'resistencia': 'Resistencia (220Ω)',
+        'cable': 'Cable Directo',
+        'interruptor': 'Interruptor Abierto',
+        'condensador': 'Condensador 100uF'
+      };
+      document.getElementById('circuito-slot').textContent = labels[comp];
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function submitCircuito() {
+      if (!selectedCircuito) {
+        alert('Por favor selecciona un componente antes de continuar.');
+        return;
+      }
+      const isCorrect = (selectedCircuito === 'resistencia');
+      if (isCorrect) {
+        alert('¡Excelente trabajo! ⚡ La resistencia limita la corriente y protege el LED de los 9V.');
+        sendTelemetry('circuito-steam', true, 0);
+        closeModal('modal-circuito');
+      } else {
+        currentErrors++;
+        alert('¡Cuidado! 💥 Sin una resistencia adecuada el LED se quemaría o el circuito quedaría inactivo. ¡Inténtalo de nuevo!');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       2. MARS ROVER LOGIC
+       ------------------------------------------------------------------------- */
+    let selectedRover = null;
+    function openRoverModal() {
+      selectedRover = null;
+      openModal('modal-rover');
+    }
+
+    function chooseRover(choice, btn) {
+      selectedRover = choice;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function submitRover() {
+      if (!selectedRover) {
+        alert('Selecciona una secuencia de comandos para el Rover.');
+        return;
+      }
+      const isCorrect = (selectedRover === 'correct');
+      if (isCorrect) {
+        alert('¡Misión cumplida! 🤖 El Rover esquivó la roca y llegó a la meta con éxito.');
+        sendTelemetry('mars-rover-steam', true, 0);
+        closeModal('modal-rover');
+      } else {
+        currentErrors++;
+        alert('¡Alerta de colisión! 🪨 Esa secuencia hace chocar al Rover. Revisa la ruta.');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       3. QUÍMICA VOLÁTIL (STROOP TEST 3s)
+       ------------------------------------------------------------------------- */
+    let stroopTimer = null;
+    let stroopTimeLeft = 3.0;
+    let stroopCorrectIdx = 0;
+    let stroopRunning = false;
+
+    function openStroopModal() {
+      openModal('modal-stroop');
+      resetStroopUI();
+    }
+
+    function closeStroopModal() {
+      clearInterval(stroopTimer);
+      stroopRunning = false;
+      closeModal('modal-stroop');
+    }
+
+    function resetStroopUI() {
+      clearInterval(stroopTimer);
+      stroopRunning = false;
+      document.getElementById('stroop-timer-bar').style.width = '100%';
+      document.getElementById('btn-start-stroop').style.display = 'block';
+      document.getElementById('stroop-display-word').textContent = '¿LISTO?';
+      document.getElementById('stroop-display-word').style.color = '#FFF';
+    }
+
+    function startStroopRound() {
+      document.getElementById('btn-start-stroop').style.display = 'none';
+      sessionGameStartTime = Date.now();
+      stroopRunning = true;
+      stroopTimeLeft = 3.0;
+
+      // Word options: Rojo, Azul, Verde, Amarillo
+      const words = [
+        { text: 'ROJO', color: '#E11D48' },
+        { text: 'AZUL', color: '#0284C7' },
+        { text: 'VERDE', color: '#10B981' }
+      ];
+
+      // Random displayed word
+      const target = words[Math.floor(Math.random() * words.length)];
+      // Intentionally show it in a color that might match or distract
+      document.getElementById('stroop-display-word').textContent = target.text;
+      document.getElementById('stroop-display-word').style.color = target.color;
+
+      // Tubos: One correct matching tube
+      stroopCorrectIdx = Math.floor(Math.random() * 3);
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`stroop-btn-${i}`);
+        if (i === stroopCorrectIdx) {
+          btn.textContent = `Tubo: ${target.text}`;
+        } else {
+          const others = words.filter(w => w.text !== target.text);
+          btn.textContent = `Tubo: ${others[i % others.length].text}`;
+        }
+      }
+
+      // 3.0s countdown
+      const startTime = Date.now();
+      stroopTimer = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        const remaining = Math.max(0, 3.0 - elapsed);
+        const pct = (remaining / 3.0) * 100;
+        document.getElementById('stroop-timer-bar').style.width = pct + '%';
+
+        if (remaining <= 0) {
+          clearInterval(stroopTimer);
+          stroopRunning = false;
+          alert('¡TIEMPO AGOTADO! 💥 El laboratorio se sobrecalentó. Latencia registrada en rojo.');
+          sendTelemetry('stroop-quimica', false, 1);
+          resetStroopUI();
+        }
+      }, 50);
+    }
+
+    function answerStroop(idx) {
+      if (!stroopRunning) return;
+      clearInterval(stroopTimer);
+      stroopRunning = false;
+
+      if (idx === stroopCorrectIdx) {
+        alert('¡REFLEJOS PERFECTOS! 🧪 Desactivaste la reacción a tiempo con gran control inhibitorio.');
+        sendTelemetry('stroop-quimica', true, 0);
+        closeStroopModal();
+      } else {
+        alert('¡FALLO DE INHIBICIÓN! 🧪 El tubo no coincidía con el compuesto. El semáforo registrará la duda.');
+        sendTelemetry('stroop-quimica', false, 1);
+        resetStroopUI();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       4. MISIÓN HACKER PYTHON
+       ------------------------------------------------------------------------- */
+    let selectedHacker = null;
+    function openHackerModal() {
+      selectedHacker = null;
+      openModal('modal-hacker');
+    }
+
+    function chooseHacker(val, btn) {
+      selectedHacker = val;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function submitHacker() {
+      if (!selectedHacker) {
+        alert('Selecciona una opción de código.');
+        return;
+      }
+      if (selectedHacker === '1') {
+        alert('¡Correcto! 💻 En Python "while True:" ejecuta un ciclo continuo perfecto para el servidor offline.');
+        sendTelemetry('hacker-python', true, 0);
+        closeModal('modal-hacker');
+      } else {
+        currentErrors++;
+        alert('Error de sintaxis: esa instrucción no existe en Python. ¡Inténtalo de nuevo!');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       5. PUENTE DE ECUACIONES
+       ------------------------------------------------------------------------- */
+    let selectedMath = null;
+    function openMathModal() {
+      selectedMath = null;
+      openModal('modal-math');
+    }
+
+    function chooseMath(val, btn) {
+      selectedMath = val;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function submitMath() {
+      if (!selectedMath) {
+        alert('Selecciona el valor de X.');
+        return;
+      }
+      if (selectedMath === '5') {
+        alert('¡Exacto! 🧮 2(5) + 4 = 10 + 4 = 14. El puente resistió el peso con éxito.');
+        sendTelemetry('math-ecuaciones', true, 0);
+        closeModal('modal-math');
+      } else {
+        currentErrors++;
+        alert('Tensión desbalanceada: 2(' + selectedMath + ') + 4 ≠ 14. ¡Prueba otro valor!');
+      }
+    }
+  </script>
+</body>
+</html>
